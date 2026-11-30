@@ -1,0 +1,13 @@
+services:
+  duanju:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # 必填：模型 Key。建议写在同目录的 .env 里，别写在这
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY}
+      # 选填：设了就要求 Authorization: Bearer <token>，挂公网必须设
+      MODULE_TOKEN: ${MODULE_TOKEN:-}
+      # 选填：同时最多跑几个渲染任务，按服务器配置和模型并发上限调
+      MAX_CONCURRENCY: ${MAX_CONCURRENCY:-2}
+    restart: unless-stopped
